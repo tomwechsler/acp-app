@@ -688,6 +688,7 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
 .control-list li.flag { background: var(--bad-soft); }
 .control-list li > span:nth-child(3) { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .control-domain { display: block; font-size: 0.82rem; color: var(--muted); }
+.subhead { font-size: 1rem; margin: 20px 0 0; }
 
 .chip {
   flex: none;
@@ -850,14 +851,20 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
   @page { margin: 14mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
-  .skip-link, .stepper, .no-storage-pill, .actions, .privacy-compact { display: none !important; }
+  .skip-link, .stepper, .no-storage-pill, .actions, .privacy-compact, .screen-only { display: none !important; }
   .print-only { display: block; }
   .card, .control-list li, .answers-table tr { break-inside: avoid; }
   .answers { break-before: page; }
-  .card.standards { break-inside: auto; }
+  .card.standards, .card.next-steps { break-inside: auto; }
+  .card h2, .subhead { break-after: avoid; }
   .std-tabs, .std-row summary::after { display: none !important; }
   .std-panel[hidden] { display: block !important; }
-  .std-panel { break-inside: avoid; margin-top: 16px; }
+  /* Tabellen dürfen zwischen Zeilen umbrechen, damit keine halb leeren Seiten entstehen. */
+  .std-panel { margin-top: 16px; }
+  .std-title, .std-panel > .hint { break-after: avoid; }
+  .std-row { break-inside: avoid; }
+  /* Im Druck fehlt der Pfeil zum Aufklappen: Die Bezeichnung erhält den frei werdenden Platz. */
+  .std-row summary { grid-template-columns: 7em minmax(0, 1fr) 60px 9.5em; gap: 10px; }
   .site-footer a { color: inherit; text-decoration: none; }
 }
 

@@ -155,6 +155,21 @@ test('Kritische Domäne unter 2.00 verhindert die Zertifizierung', () => {
   equal(critical.detail.length, 1, 'eine Domäne betroffen');
 });
 
+test('Ohne Score 0 oder 1 sind die Controls mit Score 2 der nächste Schritt', () => {
+  const all3 = (id) => domain(id).controls.map(() => 3);
+  const answers = answersFor(Object.fromEntries(WITHOUT_AI.map((id) => [id, all3(id)])));
+  answers['10.6'] = 2;
+  answers['1.6'] = 2;
+  answers['9.4'] = 2;
+  const r = evaluate(data, WITHOUT_AI, answers);
+  equal(r.improvements.length, 0, 'keine Controls mit 0 oder 1');
+  equal(r.nextLevel.map((c) => c.id).join(' '), '9.4 1.6 10.6', 'KO-Control zuerst, dann kritische Domäne, dann Nummer');
+
+  const allThree = evaluate(data, WITHOUT_AI, answersFor(Object.fromEntries(WITHOUT_AI.map((id) => [id, all3(id)]))));
+  equal(allThree.nextLevel.length, 0, 'alles auf 3: kein Control mit Score 2');
+  equal(allThree.maturity.level, 5, 'alles auf 3: Level 5');
+});
+
 test('Abgewählte Pflichtdomäne ergibt eine Teilbewertung', () => {
   const r = evaluate(data, [1, 4], answersFor({ 1: S200, 4: S200 }));
   equal(r.full, false, 'Teilbewertung');

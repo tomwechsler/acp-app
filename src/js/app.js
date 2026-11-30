@@ -669,6 +669,7 @@ function renderResult() {
             'Der Score bezieht sich nur auf die gewählten Domänen und ist nicht mit einem vollständigen ACP-Assessment vergleichbar.',
         ),
     scoreHero(result),
+    plausibilityNote(result),
     improvementSection(result),
     domainChart(result),
     koSection(result),
@@ -763,7 +764,7 @@ function scoreHero(result) {
     h(
       'div',
       { class: 'score-maturity' },
-      h('p', { class: 'score-label' }, 'Reifegrad'),
+      h('p', { class: 'score-label' }, 'Reifegrad (Selbsteinschätzung)'),
       h('p', { class: 'maturity-value' }, result.maturity ? `Level ${result.maturity.level} – ${result.maturity.name}` : '–'),
       h('div', { class: 'maturity-scale' }, h('div', { class: 'scale-track' }, segments, marker)),
       h(
@@ -772,6 +773,19 @@ function scoreHero(result) {
         data.maturity.map((m) => `L${m.level} ${m.name} ab ${m.min.toFixed(2)}`).join(' · '),
       ),
     ),
+  );
+}
+
+// Ohne Prüfung von Nachweisen ist Score 3 schnell vergeben. Ab Level 4 lädt das Resultat zum zweiten Blick ein.
+function plausibilityNote(result) {
+  if (!result.maturity || result.maturity.level < 4) return null;
+  return h(
+    'div',
+    { class: 'alert alert-info' },
+    h('strong', {}, 'Ein hohes Ergebnis verdient einen zweiten Blick. '),
+    'Können Sie für die Knock-out-Controls die Nachweise zeigen, die in der Bewertungshilfe unter «Zeigen lassen» stehen? ' +
+      'Lassen Sie das Resultat von einer Person gegenlesen, die nicht selbst für die Umsetzung verantwortlich ist. ' +
+      'Gegenüber Dritten belastbar wird es erst mit einem ACP-Assessment, bei dem die Nachweise geprüft werden.',
   );
 }
 
@@ -896,33 +910,77 @@ function koSection(result) {
 }
 
 function improvementSection(result) {
-  const top = result.improvements.slice(0, MAX_IMPROVEMENTS);
-  const rest = result.improvements.length - top.length;
   return h(
     'section',
-    { class: 'card', 'aria-labelledby': 'improve-title' },
+    { class: 'card next-steps', 'aria-labelledby': 'improve-title' },
     h('h2', { id: 'improve-title' }, 'Ihre wichtigsten nächsten Schritte'),
-    top.length
+    result.improvements.length
       ? [
           h('p', { class: 'hint' }, 'Controls mit Score 0 oder 1, sortiert nach Dringlichkeit: Knock-out-Controls mit 0 zuerst, dann tiefster Score, kritische Domänen vor den übrigen.'),
-          h(
-            'ol',
-            { class: 'control-list' },
-            top.map((c) =>
-              h(
-                'li',
-                {},
-                scoreChip(c.answer),
-                h('span', { class: 'control-id' }, c.id),
-                h('span', {}, c.text, h('span', { class: 'control-domain' }, `${c.domainId}. ${c.domainName}`)),
-                c.ko ? badge('Knock-out', 'ko') : null,
-              ),
-            ),
-          ),
-          rest > 0 ? h('p', { class: 'hint' }, `Dazu ${rest} weitere ${rest === 1 ? 'Control' : 'Controls'} mit Score 0 oder 1.`) : null,
+          limitedList(result.improvements, 'mit Score 0 oder 1'),
         ]
-      : h('p', {}, 'Kein Control mit Score 0 oder 1. Konzentrieren Sie sich darauf, umgesetzte Controls aktiv zu steuern (Score 3).'),
+      : noGaps(result),
   );
+}
+
+// Ohne Lücken mit Score 0 oder 1 zeigt das Resultat trotzdem, wie es weitergeht.
+function noGaps(result) {
+  return [
+    result.nextLevel.length
+      ? [
+          h('p', {}, 'Kein Control mit Score 0 oder 1. Der nächste Schritt sind die Controls mit Score 2: Sie sind umgesetzt, werden aber noch nicht regelmässig überprüft und verbessert (Score 3).'),
+          limitedList(result.nextLevel, 'mit Score 2'),
+        ]
+      : h('p', {}, 'Alle bewerteten Controls haben Score 3. Jetzt geht es darum, dieses Niveau zu halten und belegen zu können.'),
+    koEvidence(result),
+    h('p', { class: 'hint' }, 'Wiederholen Sie die Selbstbewertung in zwölf Monaten oder früher nach grösseren Änderungen, etwa bei einem neuen IT-Dienstleister oder neuen Cloud-Diensten.'),
+  ];
+}
+
+// Höchstens MAX_IMPROVEMENTS Controls, dazu die Anzahl der weiteren.
+function limitedList(controls, restLabel) {
+  const top = controls.slice(0, MAX_IMPROVEMENTS);
+  const rest = controls.length - top.length;
+  return [
+    h(
+      'ol',
+      { class: 'control-list' },
+      top.map((c) =>
+        h(
+          'li',
+          {},
+          scoreChip(c.answer),
+          h('span', { class: 'control-id' }, c.id),
+          h('span', {}, c.text, h('span', { class: 'control-domain' }, `${c.domainId}. ${c.domainName}`)),
+          c.ko ? badge('Knock-out', 'ko') : null,
+        ),
+      ),
+    ),
+    rest > 0 ? h('p', { class: 'hint' }, `Dazu ${rest} weitere ${rest === 1 ? 'Control' : 'Controls'} ${restLabel}.`) : null,
+  ];
+}
+
+// Nachweise zu den Knock-out-Controls aus der Bewertungshilfe («Zeigen lassen»).
+function koEvidence(result) {
+  const ko = result.koControls.filter((c) => c.guidance?.show);
+  if (!ko.length) return null;
+  return [
+    h('h3', { class: 'subhead' }, 'Diese Nachweise sollten Sie zuerst zeigen können'),
+    h('p', { class: 'hint' }, 'Die Knock-out-Controls entscheiden in einem ACP-Assessment über die Zertifizierung. Typische Nachweise aus der Bewertungshilfe:'),
+    h(
+      'ul',
+      { class: 'control-list' },
+      ko.map((c) =>
+        h(
+          'li',
+          {},
+          scoreChip(c.answer),
+          h('span', { class: 'control-id' }, c.id),
+          h('span', {}, c.text, h('span', { class: 'control-domain' }, `Zeigen lassen: ${c.guidance.show}`)),
+        ),
+      ),
+    ),
+  ];
 }
 
 // Bezug zu Standards: eine Karte mit Umschalter. Im Ausdruck erscheinen alle Ansichten.
@@ -979,8 +1037,8 @@ function standardsSection(result) {
       'p',
       { class: 'hint' },
       'Jedes ACP-Control ist im Control-Mapping des Frameworks den Anforderungen anerkannter Standards zugeordnet. ' +
-        'Pro Anforderung sehen Sie, wie viele der zugeordneten Controls Sie mit Score 2 oder höher bewertet haben. ' +
-        'Ein Klick auf eine Zeile zeigt die Controls.',
+        'Pro Anforderung sehen Sie, wie viele der zugeordneten Controls Sie mit Score 2 oder höher bewertet haben. ',
+      h('span', { class: 'screen-only' }, 'Ein Klick auf eine Zeile zeigt die Controls.'),
     ),
     h('div', { class: 'std-tabs', role: 'tablist', 'aria-label': 'Standard wählen', onKeydown }, tabs),
     panels,

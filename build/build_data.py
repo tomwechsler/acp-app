@@ -640,6 +640,8 @@ def parse_mapping(text, domains, checklist_texts):
             "tab": "NIS2",
             "name": "NIS2 – Richtlinie (EU) 2022/2555",
             "intro": "Pflichten der Geschäftsleitung (Art. 20), Risikomanagementmassnahmen (Art. 21) und Meldepflicht (Art. 23). "
+                     "Massgebend sind die nationalen Umsetzungsgesetze, in Deutschland das NIS-2-Umsetzungsgesetz "
+                     "(in Kraft seit 6. Dezember 2025), in Österreich das NISG 2026 (in Kraft seit 1. Oktober 2026). "
                      "In der Schweiz gilt NIS2 nicht direkt; Schweizer Organisationen, die Dienstleistungen in der EU erbringen, "
                      "können darunter fallen.",
             "rows": nis2_rows,
@@ -648,7 +650,8 @@ def parse_mapping(text, domains, checklist_texts):
             "id": "csf",
             "tab": "NIST CSF 2.0",
             "name": "NIST Cybersecurity Framework 2.0",
-            "intro": "Die sechs Funktionen des NIST CSF. Auch der IKT-Minimalstandard des Bundes baut auf dem NIST CSF auf.",
+            "intro": "Die sechs Funktionen des NIST CSF 2.0. Auch der IKT-Minimalstandard des Bundes baut auf dem NIST CSF auf, "
+                     "in der Ausgabe 2023 noch auf Version 1.1.",
             "rows": csf_rows,
         },
         {

@@ -93,6 +93,12 @@ export function evaluate(data, selectedIds, answers) {
         compareIds(a.id, b.id),
     );
 
+  // Controls mit Score 2: der nächste Hebel, wenn kein Control unter 2 liegt.
+  // Knock-out-Controls zuerst, dann kritische Domänen, dann nach Nummer.
+  const nextLevel = controls
+    .filter((c) => c.answer === 2)
+    .sort((a, b) => Number(b.ko) - Number(a.ko) || Number(b.critical) - Number(a.critical) || compareIds(a.id, b.id));
+
   const distribution = { 0: 0, 1: 0, 2: 0, 3: 0, [NA]: 0 };
   for (const c of controls) {
     if (isScored(c.answer)) distribution[c.answer] += 1;
@@ -108,6 +114,7 @@ export function evaluate(data, selectedIds, answers) {
     allChecksMet: checks.every((c) => c.met),
     koControls,
     improvements,
+    nextLevel,
     distribution,
     // Als nicht anwendbar markierte Controls, damit das Resultat sie offen ausweist.
     naControls: controls.filter((c) => c.answer === NA && !c.ko),
