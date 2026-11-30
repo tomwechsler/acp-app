@@ -856,7 +856,9 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
   .card, .control-list li, .answers-table tr { break-inside: avoid; }
   .answers { break-before: page; }
   .card.standards, .card.next-steps { break-inside: auto; }
-  .card h2, .subhead { break-after: avoid; }
+  /* Überschriften und Einleitungen bleiben mit dem folgenden Inhalt auf derselben Seite. */
+  .card h2, .subhead, .keep-with-next { break-after: avoid; }
+  .keep-with-next, .std-panel > .hint { break-inside: avoid; }
   .std-tabs, .std-row summary::after { display: none !important; }
   .std-panel[hidden] { display: block !important; }
   /* Tabellen dürfen zwischen Zeilen umbrechen, damit keine halb leeren Seiten entstehen. */

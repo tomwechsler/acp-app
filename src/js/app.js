@@ -916,7 +916,7 @@ function improvementSection(result) {
     h('h2', { id: 'improve-title' }, 'Ihre wichtigsten nächsten Schritte'),
     result.improvements.length
       ? [
-          h('p', { class: 'hint' }, 'Controls mit Score 0 oder 1, sortiert nach Dringlichkeit: Knock-out-Controls mit 0 zuerst, dann tiefster Score, kritische Domänen vor den übrigen.'),
+          h('p', { class: 'hint keep-with-next' }, 'Controls mit Score 0 oder 1, sortiert nach Dringlichkeit: Knock-out-Controls mit 0 zuerst, dann tiefster Score, kritische Domänen vor den übrigen.'),
           limitedList(result.improvements, 'mit Score 0 oder 1'),
         ]
       : noGaps(result),
@@ -928,7 +928,7 @@ function noGaps(result) {
   return [
     result.nextLevel.length
       ? [
-          h('p', {}, 'Kein Control mit Score 0 oder 1. Der nächste Schritt sind die Controls mit Score 2: Sie sind umgesetzt, werden aber noch nicht regelmässig überprüft und verbessert (Score 3).'),
+          h('p', { class: 'keep-with-next' }, 'Kein Control mit Score 0 oder 1. Der nächste Schritt sind die Controls mit Score 2: Sie sind umgesetzt, werden aber noch nicht regelmässig überprüft und verbessert (Score 3).'),
           limitedList(result.nextLevel, 'mit Score 2'),
         ]
       : h('p', {}, 'Alle bewerteten Controls haben Score 3. Jetzt geht es darum, dieses Niveau zu halten und belegen zu können.'),
@@ -966,7 +966,7 @@ function koEvidence(result) {
   if (!ko.length) return null;
   return [
     h('h3', { class: 'subhead' }, 'Diese Nachweise sollten Sie zuerst zeigen können'),
-    h('p', { class: 'hint' }, 'Die Knock-out-Controls entscheiden in einem ACP-Assessment über die Zertifizierung. Typische Nachweise aus der Bewertungshilfe:'),
+    h('p', { class: 'hint keep-with-next' }, 'Die Knock-out-Controls entscheiden in einem ACP-Assessment über die Zertifizierung. Typische Nachweise aus der Bewertungshilfe:'),
     h(
       'ul',
       { class: 'control-list' },
