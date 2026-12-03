@@ -704,6 +704,8 @@ function renderResult() {
       { class: 'contact-line' },
       'Fragen zu Ihrem Resultat oder zum ACP? ',
       h('a', { href: `mailto:${CONTACT_EMAIL}` }, CONTACT_EMAIL),
+      ' · ',
+      h('a', { href: 'unterstuetzung.html', target: '_blank', rel: 'noopener' }, 'Unterstützung und Richtpreise'),
     ),
     h(
       'div',

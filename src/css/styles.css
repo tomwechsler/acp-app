@@ -814,6 +814,18 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
 .legal { max-width: 760px; }
 .legal h2 { margin-top: 28px; }
 .legal p, .legal li { color: var(--text); }
+.legal .eyebrow { margin: 0 0 10px; }
+.legal h1 { hyphens: manual; }
+.legal h1 + .lead { margin-top: 14px; color: var(--muted); }
+
+/* Seite «Unterstützung»: Angebote als Karten -------------------------------- */
+
+.offer { margin-top: 12px; }
+.offer h3 { font-size: 1.02rem; margin: 0 0 6px; }
+.offer p, .offer ul { margin: 0 0 8px; }
+.offer ul { padding-left: 20px; }
+.offer > :last-child { margin-bottom: 0; }
+.offer-price { font-weight: 600; }
 
 /* Ergebnisseite: Kontakt und Antwortliste ---------------------------------- */
 
