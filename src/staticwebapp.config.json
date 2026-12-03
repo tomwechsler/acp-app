@@ -17,6 +17,10 @@
     {
       "route": "/js/*",
       "headers": { "Cache-Control": "no-cache" }
+    },
+    {
+      "route": "/css/*",
+      "headers": { "Cache-Control": "no-cache" }
     }
   ],
   "responseOverrides": {
