@@ -28,6 +28,7 @@ acp-app/
 │  └─ scoring-model.sha256      geprüfte Fassung von scoring-model.md
 ├─ src/                         wird veröffentlicht
 │  ├─ index.html                Startseite, auch als statisches HTML für Suchmaschinen
+│  ├─ ueber-acp.html            Was ACP ist, was geprüft wird und was die Selbstbewertung nicht ist
 │  ├─ unterstuetzung.html       Angebote von Wechsler Information Solution mit Richtpreisen
 │  ├─ datenschutz.html
 │  ├─ robots.txt, sitemap.xml   für Suchmaschinen

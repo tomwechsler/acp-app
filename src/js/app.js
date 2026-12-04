@@ -216,6 +216,29 @@ function renderStart() {
       { class: 'note' },
       'Die Selbstbewertung ersetzt kein ACP-Assessment. Eine ACP-Zertifizierung kann ausschliesslich durch Wechsler Information Solution erteilt werden.',
     ),
+    startAbout(),
+  );
+}
+
+// Kurzer Einstieg in die Haltung von ACP; ausführlich auf der Seite «Über ACP».
+function startAbout() {
+  return h(
+    'div',
+    { class: 'start-about' },
+    h(
+      'p',
+      {},
+      h('strong', {}, 'Cybersecurity beginnt bei der Geschäftsleitung, nicht beim IT-Team oder beim IT-Dienstleister.'),
+      ' Aufgaben lassen sich delegieren, die Verantwortung nicht.',
+    ),
+    h(
+      'p',
+      {},
+      'Was ACP prüft, was Sie erhalten und was die Selbstbewertung nicht ist: ',
+      h('a', { href: 'ueber-acp.html', target: '_blank', rel: 'noopener' }, 'Mehr über ACP'),
+      ' · ',
+      h('a', { href: 'unterstuetzung.html', target: '_blank', rel: 'noopener' }, 'Unterstützung und Preise'),
+    ),
   );
 }
 

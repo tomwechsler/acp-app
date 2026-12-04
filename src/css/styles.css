@@ -294,8 +294,22 @@ h2 { font-size: 1.15rem; margin: 0 0 12px; }
 .btn-ghost { background: transparent; color: var(--primary); border-color: transparent; padding: 8px 10px; }
 .btn-ghost:hover { background: var(--primary-soft); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+a.btn-primary:hover { color: var(--primary-ink); }
 
 /* Start -------------------------------------------------------------------- */
+
+.start-about {
+  border-left: 4px solid var(--primary);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  max-width: 70ch;
+}
+.start-about p { margin: 0; }
+.start-about p + p { margin-top: 8px; }
+.start-cta { margin: 28px 0 8px; }
+.nowrap { white-space: nowrap; }
 
 .how {
   list-style: none;
