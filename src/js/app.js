@@ -968,7 +968,7 @@ function koEvidence(result) {
   if (!ko.length) return null;
   return [
     h('h3', { class: 'subhead' }, 'Diese Nachweise sollten Sie zuerst zeigen können'),
-    h('p', { class: 'hint keep-with-next' }, 'Die Knock-out-Controls entscheiden in einem ACP-Assessment über die Zertifizierung. Typische Nachweise aus der Bewertungshilfe:'),
+    h('p', { class: 'hint keep-with-next' }, 'In einem ACP-Assessment schliesst schon ein Knock-out-Control mit Score 0 die Zertifizierung aus. Typische Nachweise aus der Bewertungshilfe:'),
     h(
       'ul',
       { class: 'control-list' },
