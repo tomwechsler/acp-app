@@ -735,6 +735,11 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
 .control-list li.flag { background: var(--bad-soft); }
 .control-list li > span:nth-child(3) { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .control-domain { display: block; font-size: 0.82rem; color: var(--muted); }
+/* Schmale Bildschirme: Das Abzeichen «Knock-out» rückt unter den Text, damit dieser genug Breite behält. */
+@media (max-width: 560px) {
+  .control-list li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; }
+  .control-list li > .badge { grid-column: 3; justify-self: start; }
+}
 .subhead { font-size: 1rem; margin: 20px 0 0; }
 
 .chip {
