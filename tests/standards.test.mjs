@@ -64,7 +64,7 @@ test('Referenzen werden für die Anzeige übernommen', () => {
 
 test('Abdeckung durch ACP wird ehrlich ausgewiesen', () => {
   const views = evaluateStandards(data, ALL, answersAll(2));
-  equal(row(views, 'iso27001', 'A.7').note, 'ACP bezieht sich auf 2 von 14 Controls.', 'A.7');
+  equal(row(views, 'iso27001', 'A.7').note, 'ACP bezieht sich auf 6 von 14 Controls.', 'A.7');
   equal(row(views, 'iso27001', 'Kap. 4–10').status, 'partial', 'Managementsystem teilweise');
   equal(row(views, 'nis2', 'Art. 21(2)(e)').status, 'partial', 'NIS2 (e) teilweise');
   equal(row(views, 'nis2', 'Art. 21(2)(b)').status, null, 'NIS2 (b) abgedeckt');
