@@ -73,6 +73,10 @@ const fmt = (score) => (score === null ? '–' : score.toFixed(2));
 // ---------------------------------------------------------------------------
 // DOM-Hilfsfunktion: erzeugt Elemente ohne innerHTML (CSP-tauglich, kein XSS).
 
+// Hält Ergänzungsstriche wie «und -prozesse» zusammen (geschütztes Leerzeichen und geschützter Bindestrich),
+// damit der Browser nicht nach dem Bindestrich umbricht.
+const keepSuffix = (text) => text.replace(/ -(?=\p{L})/gu, '\u00a0\u2011');
+
 function h(tag, props, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props || {})) {
@@ -84,7 +88,7 @@ function h(tag, props, ...children) {
   }
   for (const child of children.flat(Infinity)) {
     if (child === null || child === undefined || child === false) continue;
-    el.append(child instanceof Node ? child : String(child));
+    el.append(child instanceof Node ? child : keepSuffix(String(child)));
   }
   return el;
 }
@@ -220,24 +224,39 @@ function renderStart() {
   );
 }
 
-// Kurzer Einstieg in die Haltung von ACP; ausführlich auf der Seite «Über ACP».
+// «Wofür ACP steht»: kurzer Einstieg in die Haltung von ACP, ausführlich auf der Seite «Über ACP».
+// Gleicher Inhalt wie der statische Block in index.html.
 function startAbout() {
-  return h(
-    'div',
-    { class: 'start-about' },
+  const link = (href, text, description) =>
     h(
-      'p',
+      'li',
       {},
-      h('strong', {}, 'Cybersecurity beginnt bei der Geschäftsleitung, nicht beim IT-Team oder beim IT-Dienstleister.'),
-      ' Aufgaben lassen sich delegieren, die Verantwortung nicht.',
+      h('a', { href, target: '_blank', rel: 'noopener' }, text, h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→')),
+      h('span', { class: 'start-about-desc' }, description),
+    );
+  return h(
+    'section',
+    { class: 'start-about', 'aria-labelledby': 'start-about-title' },
+    h(
+      'div',
+      {},
+      h('h2', { id: 'start-about-title' }, 'Wofür ACP steht'),
+      h(
+        'p',
+        { class: 'start-about-claim' },
+        'Cybersecurity beginnt bei der Geschäftsleitung, nicht beim ',
+        h('span', { class: 'nowrap' }, 'IT-Team'),
+        ' oder beim ',
+        h('span', { class: 'nowrap' }, 'IT-Dienstleister'),
+        '.',
+      ),
+      h('p', {}, 'Aufgaben lassen sich delegieren, die Verantwortung nicht.'),
     ),
     h(
-      'p',
-      {},
-      'Was ACP prüft, was Sie erhalten und was die Selbstbewertung nicht ist: ',
-      h('a', { href: 'ueber-acp.html', target: '_blank', rel: 'noopener' }, 'Mehr über ACP'),
-      ' · ',
-      h('a', { href: 'unterstuetzung.html', target: '_blank', rel: 'noopener' }, 'Unterstützung und Preise'),
+      'ul',
+      { class: 'start-about-links' },
+      link('ueber-acp.html', 'Mehr über ACP', 'Was ACP prüft, was Sie erhalten und was die Selbstbewertung nicht ist'),
+      link('unterstuetzung.html', 'Unterstützung und Preise', ['Begleitung, Schulungen, offizielles ', h('span', { class: 'nowrap' }, 'ACP-Assessment'), ' und Richtpreise']),
     ),
   );
 }
@@ -341,7 +360,7 @@ function renderDomains() {
           ? h(
               'span',
               { class: 'domain-hint' },
-              'Nur auswählen, wenn Ihre Organisation KI-Systeme entwickelt, betreibt oder nutzt. ' +
+              'Auswählen, sobald Ihre Organisation KI-Systeme entwickelt, betreibt oder nutzt, auch KI-Assistenten oder Chat-Tools, die Mitarbeitende verwenden. ' +
                 'Zusätzlich zugeordnet zu NIST AI RMF, ISO/IEC 42001 und der OWASP GenAI LLM Top 10.',
             )
           : null,
@@ -386,7 +405,7 @@ function renderDomains() {
   return h(
     'section',
     { class: 'view' },
-    h('h1', { tabindex: '-1' }, 'Control Domains auswählen'),
+    h('h1', { tabindex: '-1' }, 'Domänen auswählen'),
     h(
       'p',
       { class: 'lead' },
@@ -670,7 +689,7 @@ function controlCard(control, domain, onChange) {
 function renderResult() {
   const result = evaluate(data, state.selected, state.answers);
   const c = state.company;
-  const companyLine = [c.name, c.industry, c.size ? `${c.size} Mitarbeitende` : '', c.contact ? `Ansprechperson: ${c.contact}` : '']
+  const companyLine = [c.industry, c.size ? `${c.size} Mitarbeitende` : '', c.contact ? `Ansprechperson: ${c.contact}` : '']
     .filter(Boolean)
     .join(' · ');
   const missing = requiredDomains.filter((d) => !state.selected.includes(d.id));
@@ -1062,7 +1081,7 @@ function standardsSection(result) {
       'p',
       { class: 'hint' },
       'Jedes ACP-Control ist im Control-Mapping des Frameworks den Anforderungen anerkannter Standards zugeordnet. ' +
-        'Pro Anforderung sehen Sie, wie viele der zugeordneten Controls Sie mit Score 2 oder höher bewertet haben. ',
+        'Pro Anforderung sehen Sie, wie viele der zugeordneten ACP-Controls Sie mit Score 2 oder höher bewertet haben. ',
       h('span', { class: 'screen-only' }, 'Ein Klick auf eine Zeile zeigt die Controls.'),
     ),
     h('div', { class: 'std-tabs', role: 'tablist', 'aria-label': 'Standard wählen', onKeydown }, tabs),

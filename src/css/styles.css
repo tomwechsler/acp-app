@@ -198,7 +198,8 @@ main.wrap {
 
 .view > * + * { margin-top: 20px; }
 .view-start .eyebrow + h1, .view .eyebrow + h1 { margin-top: 16px; }
-h1 { overflow-wrap: anywhere; hyphens: auto; }
+/* Titel ohne automatische Silbentrennung: Sie trennt Fachbegriffe falsch («Governan-ce»). */
+h1 { overflow-wrap: anywhere; hyphens: manual; }
 
 h1 {
   font-size: clamp(1.6rem, 4vw, 2.2rem);
@@ -299,15 +300,47 @@ a.btn-primary:hover { color: var(--primary-ink); }
 
 /* Start -------------------------------------------------------------------- */
 
+/* «Wofür ACP steht»: ruhiger Abschluss der Startseite, so breit wie die Schritte darüber. */
 .start-about {
-  border-left: 4px solid var(--primary);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px 32px;
+  align-items: center;
   background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
   border-radius: var(--radius);
-  padding: 14px 18px;
-  max-width: 70ch;
+  padding: 20px 24px;
+}
+.view-start .start-about { margin-top: 40px; }
+/* Hinweis ohne JavaScript: Abstand zum statischen Startinhalt. */
+.view + noscript .alert { margin-top: 20px; }
+.start-about h2 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .start-about p { margin: 0; }
-.start-about p + p { margin-top: 8px; }
+.start-about-claim { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.start-about-claim + p { margin-top: 6px; font-size: 1.05rem; }
+.start-about-links {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-left: 1px solid var(--border);
+  display: grid;
+  gap: 14px;
+}
+.start-about-links a { font-weight: 600; text-underline-offset: 3px; }
+.start-about-links .arrow { display: inline-block; margin-left: 6px; }
+.start-about-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 720px) {
+  .start-about { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+  .start-about-links { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+}
 .start-cta { margin: 28px 0 8px; }
 .nowrap { white-space: nowrap; }
 
@@ -829,7 +862,6 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
 .legal h2 { margin-top: 28px; }
 .legal p, .legal li { color: var(--text); }
 .legal .eyebrow { margin: 0 0 10px; }
-.legal h1 { hyphens: manual; }
 .legal h1 + .lead { margin-top: 14px; color: var(--muted); }
 
 /* Seite «Unterstützung»: Angebote als Karten -------------------------------- */
@@ -894,6 +926,8 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
   /* Im Druck fehlt der Pfeil zum Aufklappen: Die Bezeichnung erhält den frei werdenden Platz. */
   .std-row summary { grid-template-columns: 7em minmax(0, 1fr) 60px 9.5em; gap: 10px; }
   .site-footer a { color: inherit; text-decoration: none; }
+  /* Die Linkzeile der Fusszeile ist auf Papier nutzlos und erzeugte eine fast leere letzte Seite. */
+  .footer-links { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
