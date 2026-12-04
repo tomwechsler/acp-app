@@ -207,7 +207,7 @@ function renderStart() {
       h('li', {}, h('strong', {}, 'Firmendaten'), h('span', {}, 'freiwillig, nur für die Kopfzeile Ihres Resultats')),
       h('li', {}, h('strong', {}, 'Domänen wählen'), h('span', {}, 'alle oder nur die Bereiche, die Sie interessieren')),
       h('li', {}, h('strong', {}, 'Controls bewerten'), h('span', {}, 'je Control eine Einschätzung von 0 bis 3')),
-      h('li', {}, h('strong', {}, 'Resultat ansehen'), h('span', {}, 'Score, Reifegrad, Handlungsfelder und Bezug zu Standards')),
+      h('li', {}, h('strong', {}, 'Resultat ansehen'), h('span', {}, 'Score, Reifegrad, nächste Schritte und Bezug zu Standards')),
     ),
     h(
       'div',
