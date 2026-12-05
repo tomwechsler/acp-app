@@ -936,7 +936,8 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
   }
   @page { margin: 14mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #fff; }
+  /* Im Druck ein normaler Block: Safari teilt Flex-Container beim Seitenumbruch nicht sauber auf und schnitt Überschriften durch. */
+  body { background: #fff; display: block; min-height: 0; }
   .skip-link, .stepper, .no-storage-pill, .actions, .privacy-compact, .screen-only { display: none !important; }
   .print-only { display: block; }
   .card, .control-list li, .answers-table tr { break-inside: avoid; }
