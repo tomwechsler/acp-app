@@ -453,6 +453,20 @@ input[type="date"] {
 input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 input[type="date"]::-webkit-datetime-edit { padding: 0; }
 
+/* Safari auf dem Mac zeichnet Auswahllisten sonst als kleine native Schaltflächen und ignoriert Höhe und Innenabstand.
+   Der Pfeil besteht aus zwei Farbverläufen und braucht keine Bilddatei. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 21px) 50%, calc(100% - 16px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
 /* Domänenauswahl ----------------------------------------------------------- */
 
 .toolbar {

@@ -811,10 +811,11 @@ function scoreHero(result) {
       h('p', { class: 'score-label' }, 'Reifegrad (Selbsteinschätzung)'),
       h('p', { class: 'maturity-value' }, result.maturity ? `Level ${result.maturity.level} – ${result.maturity.name}` : '–'),
       h('div', { class: 'maturity-scale' }, h('div', { class: 'scale-track' }, segments, marker)),
+      // Jede Stufe bleibt zusammen; umgebrochen wird nur nach einem Trennpunkt (geschütztes Leerzeichen davor).
       h(
         'p',
         { class: 'hint' },
-        data.maturity.map((m) => `L${m.level} ${m.name} ab ${m.min.toFixed(2)}`).join(' · '),
+        data.maturity.map((m, i) => [i ? '\u00a0· ' : null, h('span', { class: 'nowrap' }, `L${m.level} ${m.name} ab ${m.min.toFixed(2)}`)]),
       ),
     ),
   );
