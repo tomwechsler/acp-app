@@ -927,6 +927,8 @@ h1 .badge { font-size: 0.8rem; letter-spacing: 0; }
   .print-only { display: block; }
   .card, .control-list li, .answers-table tr { break-inside: avoid; }
   .answers { break-before: page; }
+  /* Hinweis und Kontaktzeile bleiben bei der Karte davor. Allein erzeugten sie vor dem Anhang eine fast leere Seite. */
+  .view-result > .card + .note, .view-result > .note + .contact-line { break-before: avoid; }
   .card.standards, .card.next-steps { break-inside: auto; }
   /* Überschriften und Einleitungen bleiben mit dem folgenden Inhalt auf derselben Seite. */
   .card h2, .subhead, .keep-with-next { break-after: avoid; }
