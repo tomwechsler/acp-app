@@ -31,6 +31,7 @@ acp-app/
 │  ├─ ueber-acp.html            Was ACP ist, was geprüft wird und was die Selbstbewertung nicht ist
 │  ├─ unterstuetzung.html       Angebote von Wechsler Information Solution mit Richtpreisen
 │  ├─ datenschutz.html
+│  ├─ 404.html                  Fehlerseite mit Kopfzeile und Links, für Suchmaschinen gesperrt (noindex)
 │  ├─ robots.txt, sitemap.xml   für Suchmaschinen
 │  ├─ js/app.js                 Oberfläche und Ablauf
 │  ├─ js/scoring.js             Rechenregeln nach scoring-model.md
