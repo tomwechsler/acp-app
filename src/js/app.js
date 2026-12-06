@@ -73,9 +73,18 @@ const fmt = (score) => (score === null ? '–' : score.toFixed(2));
 // ---------------------------------------------------------------------------
 // DOM-Hilfsfunktion: erzeugt Elemente ohne innerHTML (CSP-tauglich, kein XSS).
 
-// Hält Ergänzungsstriche wie «und -prozesse» zusammen (geschütztes Leerzeichen und geschützter Bindestrich),
-// damit der Browser nicht nach dem Bindestrich umbricht.
-const keepSuffix = (text) => text.replace(/ -(?=\p{L})/gu, '\u00a0\u2011');
+// Typografie für alle Texte, die h() einsetzt. Sichtbar ändert sich nichts; geschützte Zeichen verhindern unschöne Umbrüche:
+// Ergänzungsstriche wie «und -prozesse» bleiben zusammen, « · » steht nie am Zeilenanfang, Bezeichnung und Nummer
+// («Art. 20», «ISO/IEC 27001», «Score 0», «z. B.») sowie Zahl und Einheit («24 Stunden», «74 Controls») bleiben auf einer Zeile.
+const UNITS = 'Stunden|Stunde|Tagen|Tage|Monaten|Monate|Jahren|Jahre|Minuten|Mitarbeitenden|Mitarbeitende|Controls|Control|Domänen|Unterkategorien|Kategorien|Personen';
+const UNIT_AFTER_NUMBER = new RegExp(`(\\d) (?=(?:${UNITS})(?!\\p{L}))`, 'gu');
+const typo = (text) =>
+  text
+    .replace(/ -(?=\p{L})/gu, '\u00a0\u2011')
+    .replace(/ ·/g, '\u00a0·')
+    .replace(/\bz\. (?=B\.)/g, 'z.\u00a0')
+    .replace(/\b(Art\.|Kap\.|Abs\.|Nr\.|ISO\/IEC|CHF|EUR|Score|Domäne|Level) (?=\d)/g, '$1\u00a0')
+    .replace(UNIT_AFTER_NUMBER, '$1\u00a0');
 
 function h(tag, props, ...children) {
   const el = document.createElement(tag);
@@ -88,7 +97,7 @@ function h(tag, props, ...children) {
   }
   for (const child of children.flat(Infinity)) {
     if (child === null || child === undefined || child === false) continue;
-    el.append(child instanceof Node ? child : keepSuffix(String(child)));
+    el.append(child instanceof Node ? child : typo(String(child)));
   }
   return el;
 }
@@ -372,7 +381,7 @@ function renderDomains() {
   function refresh() {
     const selected = data.domains.filter((d) => state.selected.includes(d.id));
     const controls = selected.reduce((sum, d) => sum + d.controls.length, 0);
-    summary.textContent = `${selected.length} von ${data.domains.length} Domänen ausgewählt · ${controls} Controls`;
+    summary.textContent = typo(`${selected.length} von ${data.domains.length} Domänen ausgewählt · ${controls} Controls`);
     next.disabled = selected.length === 0;
     const missing = requiredDomains.filter((d) => !state.selected.includes(d.id));
     const message =
@@ -1277,7 +1286,8 @@ window.addEventListener('beforeunload', (event) => {
   }
 });
 
-document.getElementById('framework-version').textContent =
-  `ACP-Framework ${data.version} · Stand ${data.sourceCommit}${data.sourceDate ? ` (${formatDate(data.sourceDate)})` : ''}`;
+document.getElementById('framework-version').textContent = typo(
+  `ACP-Framework ${data.version} · Stand ${data.sourceCommit}${data.sourceDate ? ` (${formatDate(data.sourceDate)})` : ''}`,
+);
 
 render();
