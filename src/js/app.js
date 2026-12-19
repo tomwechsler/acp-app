@@ -207,7 +207,7 @@ function renderStart() {
       h('li', {}, 'Rund 45–60 Minuten für alle Domänen'),
       h('li', {}, 'Einzelne Domänen in wenigen Minuten'),
       h('li', {}, 'Zwischenstand als Datei speichern und später weitermachen'),
-      h('li', {}, 'Zugeordnet zu NIS2, ISO/IEC 27001 und NIST CSF'),
+      h('li', {}, 'Zugeordnet zu NIS2, ISO/IEC 27001, NIST CSF und KI-Standards'),
     ),
     privacyNotice(),
     h(
