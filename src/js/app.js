@@ -748,7 +748,7 @@ function renderResult() {
       'p',
       { class: 'note' },
       'Diese Selbstbewertung beruht auf Ihrer eigenen Einschätzung ohne Prüfung von Nachweisen. Sie ist eine Momentaufnahme und keine ACP-Zertifizierung. ' +
-        'Offizielle ACP-Assessments und -Zertifizierungen führt ausschliesslich Wechsler Information Solution durch.',
+        'Offizielle ACP-Assessments führen autorisierte Assessoren durch; über die Zertifizierung entscheidet ausschliesslich Wechsler Information Solution.',
     ),
     h(
       'p',
